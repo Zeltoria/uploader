@@ -1,0 +1,178 @@
+/* --- Import Font Quicksand --- */
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap');
+
+/* --- Reset & Base --- */
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; outline: none; }
+
+body {
+    margin: 0; padding: 0;
+    font-family: 'Quicksand', sans-serif;
+    /* Gradient Pink ke Biru (Sesuai request & referensi) */
+    background: linear-gradient(45deg, #ffe6ea, #e6f0ff);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    overflow-x: hidden;
+    color: #41749e; /* Warna teks biru aesthetic dari referensimu */
+}
+
+/* --- Animasi Background --- */
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* --- Dekorasi Background (Awan & Bintang) --- */
+.bg-decoration { position: fixed; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+.cloud {
+    position: absolute; background: rgba(255, 255, 255, 0.8);
+    border-radius: 50px; animation: float linear infinite; opacity: 0.6;
+}
+.cloud::before, .cloud::after {
+    content: ''; position: absolute; background: inherit; border-radius: 50%;
+}
+.c1 { width: 100px; height: 40px; top: 10%; left: -100px; animation-duration: 25s; }
+.c1::before { width: 50px; height: 50px; top: -20px; left: 15px; }
+.c1::after { width: 40px; height: 40px; top: -15px; left: 45px; }
+
+.c2 { width: 120px; height: 45px; top: 80%; left: -120px; animation-duration: 35s; animation-delay: -10s; }
+.c2::before { width: 55px; height: 55px; top: -25px; left: 20px; }
+.c2::after { width: 45px; height: 45px; top: -18px; left: 50px; }
+
+@keyframes float {
+    from { transform: translateX(-150px); }
+    to { transform: translateX(110vw); }
+}
+
+/* --- Container Utama (Glassmorphism) --- */
+.main-container {
+    position: relative; z-index: 2;
+    width: 100%; padding: 20px;
+    display: flex; justify-content: center;
+}
+
+.clara-card {
+    background: rgba(255, 255, 255, 0.65); /* Transparan */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    border-radius: 25px;
+    padding: 30px;
+    width: 100%; max-width: 450px; /* Lebar max desktop */
+    box-shadow: 0 15px 35px rgba(65, 116, 158, 0.15); /* Shadow biru soft */
+    text-align: center;
+    transition: transform 0.3s;
+}
+
+/* --- Header --- */
+.profile-pic {
+    width: 100px; height: 100px;
+    border-radius: 50%; border: 4px solid #fff;
+    box-shadow: 0 5px 15px rgba(65, 116, 158, 0.2);
+    object-fit: cover; animation: bounce 3s infinite ease-in-out;
+}
+@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+h1 {
+    font-family: 'Quicksand', cursive;
+    color: #41749e;
+    font-size: 28px; margin: 10px 0 5px; font-weight: 700;
+    text-shadow: 2px 2px 0px #ffffff;
+}
+p.subtitle { color: #41749e; opacity: 0.8; font-size: 14px; margin-bottom: 25px; font-weight: 500; }
+
+/* --- Tabs Navigation --- */
+.nav-tabs {
+    background: rgba(255, 255, 255, 0.5);
+    padding: 6px; border-radius: 15px;
+    display: flex; gap: 8px; margin-bottom: 25px;
+    border: 1px solid rgba(255,255,255,0.8);
+}
+.tab-btn {
+    flex: 1; padding: 12px; border: none; background: none;
+    font-family: 'Quicksand', sans-serif; font-weight: 700;
+    color: #41749e; opacity: 0.6; border-radius: 12px;
+    cursor: pointer; transition: 0.3s; font-size: 14px;
+}
+.tab-btn.active {
+    background: #fff; opacity: 1;
+    box-shadow: 0 4px 10px rgba(65, 116, 158, 0.1);
+    transform: scale(1.02);
+}
+
+/* --- Upload Area --- */
+.upload-area {
+    background: rgba(255, 255, 255, 0.5);
+    border: 2px dashed #a8d8ff; border-radius: 20px;
+    padding: 40px 20px; cursor: pointer; transition: 0.3s;
+    position: relative; overflow: hidden;
+}
+.upload-area:hover {
+    background: rgba(255, 255, 255, 0.8);
+    border-color: #ffb7d1; transform: translateY(-2px);
+}
+.icon-circle {
+    font-size: 40px; color: #41749e; margin-bottom: 10px;
+    filter: drop-shadow(0 2px 4px rgba(168, 216, 255, 0.6));
+}
+
+/* --- Input & Buttons --- */
+.url-group {
+    display: flex; background: rgba(255,255,255,0.8);
+    padding: 8px; border-radius: 15px; margin-bottom: 20px;
+    border: 1px solid #e6f0ff;
+}
+.url-group input {
+    flex: 1; border: none; background: transparent;
+    padding: 5px; color: #41749e; font-weight: 600; font-family: 'Quicksand';
+}
+.btn-copy {
+    background: #e6f0ff; color: #41749e; border: none;
+    width: 35px; height: 35px; border-radius: 10px; cursor: pointer;
+}
+
+.action-buttons { display: flex; gap: 10px; flex-direction: column; }
+@media(min-width: 400px) { .action-buttons { flex-direction: row; } }
+
+.btn-primary {
+    flex: 2; padding: 14px; border-radius: 15px;
+    background: linear-gradient(45deg, #a8d8ff, #ffb7d1); /* Biru ke Pink Pastel */
+    color: white; font-weight: bold; text-decoration: none; border: none;
+    box-shadow: 0 5px 15px rgba(65, 116, 158, 0.2);
+    text-align: center; font-size: 15px; transition: 0.3s;
+    text-shadow: 1px 1px 0 rgba(0,0,0,0.1);
+    cursor: pointer;
+}
+.btn-primary:hover { transform: translateY(-3px) scale(1.02); }
+
+.btn-secondary {
+    flex: 1; padding: 14px; border-radius: 15px;
+    background: rgba(255,255,255,0.8); color: #41749e;
+    border: 2px solid white; cursor: pointer; font-weight: bold;
+}
+
+/* --- API Docs --- */
+.api-docs {
+    text-align: left; background: rgba(255,255,255,0.6);
+    padding: 20px; border-radius: 20px;
+}
+.endpoint {
+    background: #41749e; color: white; padding: 8px 12px;
+    border-radius: 10px; font-family: monospace; font-size: 12px;
+    margin: 10px 0; display: inline-block;
+}
+pre {
+    background: #2d3748; color: #e2e8f0; padding: 15px;
+    border-radius: 12px; font-size: 11px; overflow-x: auto;
+}
+
+/* --- Footer --- */
+footer { margin-top: 30px; color: #41749e; font-size: 13px; font-weight: 600; }
+.loading-state { color: #41749e; padding: 20px; font-weight: bold; }
+
+/* Responsif Fix */
+@media (max-height: 700px) {
+    .cloud { display: none; } /* Sembunyikan awan di HP layar pendek biar gak penuh */
+}
